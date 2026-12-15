@@ -1,0 +1,4 @@
+torch>=2.5
+siren-pytorch==0.1.7
+numpy>=2.0
+PyYAML>=6.0

@@ -1,0 +1,18 @@
+data_dir: data/datasets/processed
+seed: 42
+training:
+  batch_size: 32
+  learning_rate: 0.0001
+  clip_value: 0.5
+  horizons: [2, 4, 6]
+  epochs_per_stage: 100
+  patience: 15
+  lr_decay: 0.7
+loss:
+  node_weight: 1.0
+  edge_weight: 0.4
+  edge_scale: 4.30
+  global_weight: 0.0005
+  global_scale: 1.13e-9
+  local_weight: 0.1
+  local_scale: 5.11e-10
