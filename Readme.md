@@ -4,26 +4,31 @@ AnchorFlowNet is a graph neural network for flood modeling. It predicts how
 water volume changes in each mesh cell and how flow changes between cells
 over the next time step.
 
-This preview includes the FULL model and a CPU example with synthetic data
-and random weights. Training scripts and pretrained weights are not included.
-
 ## Quick Start
 
-With Python 3.10 or later, run these commands from the repository root.
+From the repository root, use Python 3.12 in a fresh environment.
 
 ```bash
-python -m pip install -e .
-python -m anchorflownet
+python -m pip install -r requirements.txt
+python train.py --demo
+python test.py --demo --model_path results/demo/full.pt
 ```
 
-The example prints the output shapes for four cells and three shared faces.
+The CPU demo generates a tiny graph in memory and runs one update at each
+horizon (2, 4 and 6 steps). Its scores only check that the code runs.
 
-```text
-Volume changes (4, 1)
-Flow changes   (3, 1)
+## Train and Test
+
+Follow the [dataset instructions](data/README.md) first.
+
+```bash
+python train.py --config configs/full.yaml
+python test.py --model_path results/full/full.pt
 ```
 
-Run the tests with `python -m unittest discover -s test/unit -v`.
+Training saves a checkpoint and validation history. Use a new `--output`
+directory for another run. Testing reports volume and flow RMSE per event.
+The model uses prescribed boundary values and forcing throughout the rollout.
 
 ## Acknowledgments
 
